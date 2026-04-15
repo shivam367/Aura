@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Welcome</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <script>if(localStorage.getItem('theme')==='dark') document.body.setAttribute('data-theme', 'dark');</script>
+  
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="text-center mb-4">
+        <h1 class="logo" style="font-size: 2rem; margin-bottom: 0.5rem;">AURA</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Modern minimalist fashion.</p>
+      </div>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Login</button>
+        <button class="auth-tab" id="tabSignup">Sign Up</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" id="username" class="form-input" required autocomplete="username">
+          <div class="error-message" id="usernameError">Username is required</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" required autocomplete="current-password">
+          <div class="error-message" id="passwordError">Incorrect credentials</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label text-muted" style="font-size: 0.8rem; display: block; margin-top: -1rem;">
+            Note: Register an account by using the Sign Up tab. Passwords are saved in local storage.
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Login to Aura</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=4"></script>
+  <script>
+    // Specific logic for the index/auth page
+    document.addEventListener('DOMContentLoaded', () => {
+      const authForm = document.getElementById('authForm');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabSignup = document.getElementById('tabSignup');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const passwordError = document.getElementById('passwordError');
+      
+      let isLoginMode = true;
+
+      tabLogin.addEventListener('click', () => {
+        isLoginMode = true;
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        authSubmitBtn.textContent = 'Login to Aura';
+        passwordError.style.display = 'none';
+      });
+
+      tabSignup.addEventListener('click', () => {
+        isLoginMode = false;
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        authSubmitBtn.textContent = 'Create Account';
+        passwordError.style.display = 'none';
+      });
+
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        passwordError.style.display = 'none';
+        
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        
+        if (!username || !password) return;
+
+        let db = JSON.parse(localStorage.getItem('userDB')) || {};
+
+        if (isLoginMode) {
+          // Login
+          if (db[username] && db[username] === password) {
+            localStorage.setItem('currentUser', JSON.stringify({ username }));
+            window.location.href = 'home.html';
+          } else {
+            passwordError.textContent = 'Invalid username or password';
+            passwordError.style.display = 'block';
+          }
+        } else {
+          // Sign up
+          if (db[username]) {
+            passwordError.textContent = 'Username already exists. Please login.';
+            passwordError.style.display = 'block';
+          } else {
+            db[username] = password;
+            localStorage.setItem('userDB', JSON.stringify(db));
+            localStorage.setItem('currentUser', JSON.stringify({ username }));
+            window.location.href = 'home.html';
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

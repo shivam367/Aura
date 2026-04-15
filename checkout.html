@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura | Checkout</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <script>if(localStorage.getItem('theme')==='dark') document.body.setAttribute('data-theme', 'dark');</script>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <a href="home.html" class="logo">AURA</a>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="mens.html">Men's</a>
+        <a href="womens.html">Women's</a>
+        <a href="kids.html">Kids</a>
+        <a href="accessories.html">Accessories</a>
+      </div>
+      <div class="nav-icons">
+                <button class="nav-icon" id="themeToggleBtn" title="Toggle Dark Mode">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="nav-icon" id="logoutBtn" title="Logout">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+        <button class="nav-icon open-cart" title="Cart" style="visibility: hidden;">
+          <!-- Hidden on checkout to prevent distractions -->
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header" style="padding: 2rem 0;">
+    <div class="container text-center">
+      <h2>Secure Checkout</h2>
+    </div>
+  </div>
+
+  <!-- Checkout Section -->
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="checkout-grid">
+        
+        <!-- Form Section -->
+        <div class="checkout-form-section">
+          <h3 class="mb-4">Shipping Information</h3>
+          <form id="checkoutForm">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input type="text" id="fullName" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="address">Street Address</label>
+              <input type="text" id="address" class="form-input" required>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label" for="city">City</label>
+                <input type="text" id="city" class="form-input" required>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label" for="zip">Zip / Postal Code</label>
+                <input type="text" id="zip" class="form-input" required>
+              </div>
+            </div>
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+            <h3 class="mb-4">Payment Methods</h3>
+            <div class="form-group">
+              <label class="form-label" for="cardName">Name on Card</label>
+              <input type="text" id="cardName" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cardNum">Card Number</label>
+              <input type="text" id="cardNum" class="form-input" placeholder="0000 0000 0000 0000" required>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label" for="exp">Expiry Date</label>
+                <input type="text" id="exp" class="form-input" placeholder="MM/YY" required>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label" for="cvv">CVV</label>
+                <input type="text" id="cvv" class="form-input" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block mt-4" style="font-size: 1.1rem; padding: 1rem;">Place Order</button>
+          </form>
+        </div>
+
+        <!-- Order Summary Section -->
+        <div>
+          <div class="checkout-summary">
+            <h3 class="mb-4">Order Summary</h3>
+            <div id="checkoutSummaryItems" style="margin-bottom: 2rem;">
+              <!-- Handled by app.js -->
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+              <span>Total</span>
+              <span id="checkoutSummaryTotal">₹0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        &copy; 2026 Aura Inc. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
